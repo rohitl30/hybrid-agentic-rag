@@ -1,0 +1,5 @@
+mode,num_queries,recall_at_5,mrr,ndcg_at_5,citation_grounding_rate,keyword_coverage,abstention_accuracy,avg_retries,p50_latency_ms,p95_latency_ms,mean_latency_ms
+bm25_only,36,1.0,0.9417,0.9564,1.0,0.5417,0.8611,0.0,3.463,4.817,3.149
+dense_only,36,1.0,0.9667,0.9754,1.0,0.555,0.8889,0.0,18.723,20.647,18.422
+hybrid_rrf,36,1.0,0.9583,0.9687,1.0,0.5817,0.9444,0.0,18.233,20.683,18.165
+agentic_hybrid_rerank,36,1.0,0.9611,0.971,1.0,0.5867,0.8611,0.25,28.851,77.096,40.548

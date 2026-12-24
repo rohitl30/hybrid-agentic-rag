@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing & linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local generated indexes & caches (keep benchmark results & docs/assets tracked)
+data/index/
+*.db
+*.sqlite
+*.sqlite3
+.streamlit/secrets.toml
+
+# Notebooks checkpoints
+.ipynb_checkpoints/

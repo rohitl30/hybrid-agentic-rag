@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybrid-agentic-rag"
+version = "0.1.0"
+description = "Production-oriented Hybrid Agentic RAG pipeline with LangGraph orchestration, BM25 + dense RRF fusion, reranking, citation verification, automated evaluation, FastAPI serving, and Streamlit demo."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "Rohit" }]
+dependencies = [
+    "langchain-core>=0.3.0",
+    "langgraph>=0.2.30",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.5.0",
+    "numpy>=1.26.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-dotenv>=1.0.1",
+    "matplotlib>=3.9.0",
+    "pandas>=2.2.0",
+]
+
+[project.optional-dependencies]
+ui = [
+    "streamlit>=1.38.0",
+]
+embeddings = [
+    "sentence-transformers>=3.0.0",
+]
+openai = [
+    "openai>=1.45.0",
+    "langchain-openai>=0.2.0",
+]
+gemini = [
+    "google-genai>=0.3.0",
+    "langchain-google-genai>=2.0.0",
+]
+anthropic = [
+    "anthropic>=0.34.0",
+    "langchain-anthropic>=0.2.0",
+]
+huggingface = [
+    "transformers>=4.44.0",
+    "torch>=2.3.0",
+    "accelerate>=0.33.0",
+    "bitsandbytes>=0.43.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+hybrid-rag = "hybrid_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
