@@ -185,7 +185,7 @@ hybrid-agentic-rag/
 
 ---
 
-## Interview Talking Points
+## Engineering Decisions & Design Trade-offs
 1. **Why Hybrid RRF beats single retrievers in enterprise settings**: BM25 preserves exact identifiers (`ERR-4092`, `CPT-99214`, `SKU-EV-8840`) that dense embeddings smooth away, while dense representations capture paraphrased intent (`"freezing winter"` ↔ `"ambient temperature -7°C"`) where lexical overlap drops (`MRR 0.7812 → 0.8750`).
 2. **Real bug caught via evaluation**: An initial sentence-splitting regex detached trailing `[doc#chunk]` citations from their preceding claim, driving measured Citation Grounding near zero and triggering constant rewrite retries (1.78/query). Fixing the regex immediately restored grounding to `1.0000` and dropped retry latency by >2x.
 3. **Abstention calibration & query expansion tradeoff**: Lowering `MIN_EVIDENCE_SCORE` (0.20) let hybrid fusion answer out-of-scope prompts; calibrating to 0.34 from the score distribution raised `hybrid_rrf` abstention accuracy from 0.8333 → 0.9444 while exposing how aggressive query expansion can slightly boost borderline out-of-scope scores.
